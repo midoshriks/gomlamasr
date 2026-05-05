@@ -1,0 +1,25 @@
+# POST http://127.0.0.1:8000/api/store/1737/orders/create
+POST https://uat-api.gomlamasr.com/api/store/1737/orders/create
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "محمد علي",
+  "phone": "01000000000",
+  "phone_2": "01000000001",
+  "state_id": 1,
+  "city_id": 3,
+  "street": "شارع الثورة",
+  "home": "12A",
+  "flat": "5",
+  "note": "يرجى الاتصال قبل التوصيل",
+  "brand": "GomlaMasr",
+  "product": [
+    {
+      "product_id": 862,
+      "quantity": 2,
+      "commission": 10,
+      "option": [1053]
+    }
+  ]
+}

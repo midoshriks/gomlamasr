@@ -1,0 +1,326 @@
+@import url(https://fonts.googleapis.com/earlyaccess/droidarabickufi.css);
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+span,
+p,
+label,
+button,
+input,
+a,
+.small-heading,
+div
+ {
+    font-family: 'Droid Arabic Kufi','themify', serif!important;
+}
+
+
+header.version_2 .main_header{
+    direction:rtl;
+}
+
+#hero_video .justify-content-center{
+    float: right;
+}
+
+.feat ul li i{
+    padding:20px;
+}
+.opacity-mask{
+    text-align: right;
+}
+
+.rtl{
+    direction: rtl;
+    text-align: right;
+}
+
+.search-input button[type='submit']{
+    left: 5px!important;
+}
+
+.container_check .checkmark{
+    left:unset;
+    right:0px;
+
+}
+
+.filter_type label{
+    padding-left: unset;
+    padding-right: 30px;
+    text-align: right;
+}
+
+.filter_type.version_2 h4 a {
+    text-align: right;
+}
+
+.filter_type.version_2 h4 a:after{
+    right: unset!important;
+    left: 10px!important;
+}
+
+.buttons{
+    text-align: right;
+}
+
+.main-menu ul ul ul{
+    right: 100%!important;
+}
+
+.main-menu ul ul{
+    text-align: right;
+}
+
+.dropdown-cart .dropdown-menu .total_drop strong{
+    float: right!important;
+}
+
+.dropdown-cart .dropdown-menu .total_drop span{
+    float: left!important;
+}
+
+
+input,select{
+text-align: right;
+}
+
+select{
+    text-align: right;
+    text-align-last: right;
+    padding-right: 29px;
+    direction: rtl;
+}
+
+.container_check a{
+padding-right: 30px;
+float: right;
+}
+
+.breadcrumbs ul{
+    text-align: right;
+    direction: rtl;
+}
+
+.categories_grid a .wrapper{
+    text-align: right;
+}
+
+.dropdown-access .dropdown-menu a{
+    text-align: right;
+}
+
+.page_header{
+    text-align: right;
+}
+
+table{
+    direction:rtl;
+}
+
+.thumb_cart{
+    float: right!important;
+}
+
+.box_cart ul li span{
+    float: unset!important;
+}
+
+.box_general.summary ul li em{
+    float: right!important;
+    text-align: right;
+}
+
+.box_general.summary ul li span{
+    float: left!important;
+    text-align: left!important;
+}
+
+.sidebar i{
+    float:right;
+    padding:unset!important;
+    padding-left: 10px!important;
+}
+
+.header_total_cart{
+    float: left;
+}
+
+table{
+    text-align: right;
+}
+
+@media only screen and (max-width: 991px){
+    .main-menu ul ul ul{
+        right: unset!important;
+    }
+    .main-menu {
+        text-align: right
+    }
+}
+
+.margin_60_35{
+    direction: ltr!important;
+}
+
+
+.feat ul li{
+    direction:rtl;
+}
+
+
+header.version_2 .main-menu ul > li.submenu > a:after{
+    padding-right: 5px;
+}
+
+footer .contacts ul li i{
+    right: 0!important;
+    left: unset;
+}
+
+
+footer .contacts ul li {
+    text-align: right;
+    padding-right: 30px;
+}
+
+.dropdown-access i{
+    right:0;
+}
+
+.dropdown-access strong{
+    margin-right: 30px;
+}
+
+.dropdown-cart .dropdown-menu ul li a figure{
+    right: 0!important;
+}
+
+.dropdown-cart .dropdown-menu ul li a strong{
+    right: 0;
+    float: right;
+    margin-right: 55px;
+    text-align: right;
+}
+
+.dropdown-cart .dropdown-menu ul li a{
+    padding: unset!important;
+}
+
+.dropdown-cart .dropdown-menu ul li a.action{
+    left:0px!important;
+    right:unset;
+}
+
+.box_general.summary ul li em strong {
+    float: right!important
+}
+
+.box_general.summary .total {
+    text-align: right;
+}
+.box_general.summary .total span{
+    float: left!important;
+}
+
+.tab-content>.active {
+    direction: rtl;
+    text-align: right;
+}
+
+.step h3 {
+    direction: rtl;
+    text-align: right;
+}
+
+.follow_us ul li{
+    margin:unset;
+}
+
+.toast{
+    direction: rtl;
+    text-align: right;
+}
+
+#remember {
+    right:unset;
+    margin-left: 5px;
+}
+
+.error{
+    /* float:right; */
+}
+
+#register_form select{
+    height:45px;
+}
+
+.form-group{
+    text-align:right;
+}
+
+.alert{
+text-align:right;
+direction:rtl;
+}
+
+.breadcrumbs ul li:after{
+    content: "\003E";
+    padding-right: 5px;
+}
+
+.main-menu{
+    direction: rtl!important;
+}
+
+.search-input{
+    direction: ltr;
+}
+
+#total_text{
+    float: right!important;
+}
+
+#total{
+    float: left!important;
+}
+
+.checkout_row{
+    direction: rtl;
+}
+
+.close{
+    float: left!important;
+    padding:0!important;
+    margin: 0!important;
+}
+
+.nav.nav-tabs{
+    margin-right: 0px!important;
+    padding-right: 0px!important;
+}
+
+.tabs_product .container{
+    padding: 0px;
+}
+
+select{
+    height: 45px!important;
+}
+.owl-carousel{
+    direction: ltr!important;
+}
+
+h5{
+    line-height: 30px;
+}
+
+.about h3,p{
+    direction: rtl;
+    text-align: right;
+}

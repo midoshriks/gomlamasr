@@ -1,0 +1,33 @@
+# Flutter/Dart/Pub related
+.dart_tool/
+.packages
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.melos_tool/
+
+# Android related
+.gradle/
+**/gradle-wrapper.jar
+/local.properties
+/.idea
+.DS_Store
+
+# iOS related
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+
+# Web related
+lib/generated_plugin_registrant.dart
+
+# # VS Code related
+# .vscode/
+# .idea/
+
+# Others
+*.log
+*.lock
+*.iml

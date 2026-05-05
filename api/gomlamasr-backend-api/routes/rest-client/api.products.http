@@ -1,0 +1,15 @@
+### =========================
+### لو routes في api.php
+### =========================
+
+### Get all products (api.php)
+GET {{hostname}}/products
+Content-Type: application/json
+
+###
+
+### Get single category by ID (api.php)
+GET {{hostname}}/categories/44
+Content-Type: application/json
+
+

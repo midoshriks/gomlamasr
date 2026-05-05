@@ -1,0 +1,32 @@
+### =========================
+### لو routes في web.php
+### =========================
+
+### Get all categories (web.php)
+GET {{hostname}}/categories
+Content-Type: application/json
+
+###
+
+### Get single category by ID (web.php)
+GET {{hostname}}/categories/44
+Content-Type: application/json
+
+
+### =========================
+### لو routes في api.php
+### =========================
+
+@merchantID = 1737
+### Get all categories (api.php)
+GET {{hostname}}/shop/{{merchantID}}/categories
+# GET {{hostname}}/shop/1737/categories
+Content-Type: application/json
+
+###
+
+### Get single category by ID (api.php)
+GET {{hostname}}/shop/category/43
+Content-Type: application/json
+
+

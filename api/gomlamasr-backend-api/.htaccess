@@ -1,0 +1,24 @@
+# 🚫 Block .env and other sensitive files
+<FilesMatch "^\.env">
+    Require all denied
+</FilesMatch>
+
+# Optional: block other sensitive files too
+<FilesMatch "\.(log|ini|bak|sql|sh|git)">
+    Require all denied
+</FilesMatch>
+
+# ------------------------------------
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Allow deploy.php and webhook.php
+    RewriteRule ^(deploy|webhook)\.php$ - [L]
+
+    # If the request is not a real file or directory...
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Send everything to Laravel's front controller
+    RewriteRule ^ index.php [L]
+</IfModule>

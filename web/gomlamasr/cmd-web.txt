@@ -1,0 +1,7 @@
+03-04-2026 => php artisan make:migration add_links_to_banners_table --table=banners
+php artisan migrate
+03-06-2026 => php artisan make:migration add_is_public_to_banners_table --table=banners
+php artisan migrate
+
+لو حصل خطأ 
+php artisan migrate

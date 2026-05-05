@@ -1,0 +1,246 @@
+@baseUrl = http://127.0.0.1:8000/api
+# token for server
+@token = 83|QRyJL9XAetPiJUQe0UqNJi9pQY9LsYvtrnthF8e0d9395468
+
+# token for Local
+# @token = 18|oHSl794rp92QxGPDa6KgkebfL8YNrs9u3o59XO54908feafc
+
+
+###
+# ✅ 1. Register - تسجيل حساب جديد (مع email و shope_id)
+POST https://uat-api.gomlamasr.com/api/customer/register?db=uat
+# POST https://uat-api.gomlamasr.com/api/customer/register?db=pro
+# POST {{baseUrl}}/customer/register
+Accept: application/json
+Content-Type: application/json
+
+{
+    "name": "Ahmed Mohamed",
+    "phone": "01009999999",
+    "phone_2": "01009999999",
+    "email": "ahmed@example.com",
+    "password": "password123",
+    "password_confirmation": "password123",
+    "shope_id": 1737
+}
+
+###
+# ✅ 1.1 Register - تسجيل مع shope_naw_id
+POST https://uat-api.gomlamasr.com/api/customer/register?db=uat
+# POST https://uat-api.gomlamasr.com/api/customer/register?db=pro
+# POST {{baseUrl}}/customer/register
+Accept: application/json
+Content-Type: application/json
+
+{
+    "name": "Ahmed Full Data",
+    "phone": "01009999998",
+    "phone_2": "01009999998",
+    "email": "ahmed2@example.com",
+    "password": "password123",
+    "password_confirmation": "password123",
+    "shope_id": 1737,
+    "shope_naw_id": 1737
+}
+
+###
+# ✅ 1.2 Register - تسجيل مع بيانات العنوان كاملة
+POST https://uat-api.gomlamasr.com/api/customer/register?db=uat
+# POST https://uat-api.gomlamasr.com/api/customer/register?db=pro
+# POST {{baseUrl}}/customer/register
+Accept: application/json
+Content-Type: application/json
+
+{
+    "name": "Ahmed Full",
+    "phone": "01009999997",
+    "phone_2": "01009999997",
+    "email": "ahmed3@example.com",
+    "password": "password123",
+    "password_confirmation": "password123",
+    "shope_id": 1737,
+    "state_id": 1,
+    "city_id": 1,
+    "street": "شارع الجمهورية",
+    "home": "12",
+    "flat": "3",
+    "note": "الدور الثالث"
+}
+
+###
+# ✅ 2. Login - تسجيل دخول (هيجيب بيانات العميل + المحافظة + المدينة + المتاجر)
+POST https://uat-api.gomlamasr.com/api/customer/login?db=uat
+# POST https://uat-api.gomlamasr.com/api/customer/login?db=pro
+# POST {{baseUrl}}/customer/login
+Accept: application/json
+Content-Type: application/json
+
+{
+    "phone": "01207200622",
+    "password": "newpassword123"
+    //"password": "password123"
+}
+
+###
+# ✅ 3. Profile - بيانات الكاستومر + المحافظة + المدينة + المتاجر (محتاج token)
+GET https://uat-api.gomlamasr.com/api/customer/profile?db=pro
+# GET {{baseUrl}}/customer/profile
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+# ✅ 4. Update Profile - تحديث بيانات العميل والعنوان (محتاج token)
+POST https://uat-api.gomlamasr.com/api/customer/update-profile?db=uat
+# POST https://uat-api.gomlamasr.com/api/customer/update-profile?db=pro
+# POST {{baseUrl}}/customer/update-profile
+Authorization: Bearer {{token}}
+Accept: application/json
+Content-Type: application/json
+
+{
+    "name": "Ahmed Updated",
+    "email": "ahmed_new@example.com",
+    "state_id": 1,
+    "city_id": 1,
+    "street": "شارع التحرير",
+    "home": "10",
+    "flat": "5",
+    "note": "بجوار المسجد"
+}
+
+###
+# ✅ 5. Change Shop - تغيير المتجر الحالي (محتاج token)
+# POST https://uat-api.gomlamasr.com/api/customer/change-shop?db=pro
+POST {{baseUrl}}/customer/change-shop
+Authorization: Bearer {{token}}
+Accept: application/json
+Content-Type: application/json
+
+{
+    "shope_id": 1738,
+    "shope_naw_id": 1738
+}
+
+###
+# ✅ 6. Logout - تسجيل خروج (محتاج token)
+# POST https://uat-api.gomlamasr.com/api/customer/logout?db=pro
+POST {{baseUrl}}/customer/logout
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+# ✅ 7. Forgot Password (محتاج token)
+POST https://uat-api.gomlamasr.com/api/customer/forgot-password?db=pro
+# POST {{baseUrl}}/customer/forgot-password
+Authorization: Bearer {{token}}
+Accept: application/json
+Content-Type: application/json
+
+{
+    "phone": "01207200622"
+}
+
+###
+# ✅ 7b. Forgot Password by Email - كود عن طريق الإيميل
+POST https://uat-api.gomlamasr.com/api/customer/forgot-password-email?db=uat
+# POST https://uat-api.gomlamasr.com/api/customer/forgot-password-email?db=pro
+# POST {{baseUrl}}/customer/forgot-password-email
+Accept: application/json
+Content-Type: application/json
+
+{
+    "email": "midoshriks36@gmail.com"
+}
+
+###
+# ✅ 8. Reset Password - تغيير الباسورد بالكود
+POST https://uat-api.gomlamasr.com/api/customer/reset-password?db=uat
+# POST https://uat-api.gomlamasr.com/api/customer/reset-password?db=pro
+# POST {{baseUrl}}/customer/reset-password
+Accept: application/json
+Content-Type: application/json
+
+{
+    "phone": "01009999997",
+    "code": "813760",
+    "password": "password123",
+    "password_confirmation": "password123"
+}
+
+### Create Customer with Request Orders
+POST https://uat-api.gomlamasr.com/api/customers/create?db=pro
+# POST http://127.0.0.1:8000/api/customers/create
+Accept: application/json
+Content-Type: application/json
+# Authorization: Bearer {{token}}
+
+{
+  "phone": "01207200622",
+  "name": "اسم جديد",
+  "street": "شارع جديد"
+}
+
+
+###
+# ✅ جلب المحافظات والمدن
+# GET https://uat-api.gomlamasr.com/api/cities?db=pro
+GET {{baseUrl}}/cities
+Accept: application/json
+
+
+# ============================================
+# 📝 ملاحظات على الـ Response الجديدة:
+# ============================================
+#
+# Login / Profile Response هيرجع:
+#
+# {
+#   "customer": {
+#     "id": 1,
+#     "name": "Ahmed",
+#     "phone": "01009999999",
+#     "email": "ahmed@example.com",
+#     "state_id": 1,
+#     "state": {
+#       "id": 1,
+#       "name": "القاهرة",
+#       "name_ar": "القاهرة",
+#       "name_en": "Cairo"
+#     },
+#     "city_id": 1,
+#     "city": {
+#       "id": 1,
+#       "name_ar": "المرج",
+#       "name_en": "El Marg",
+#       "price": 75
+#     },
+#     ...
+#   },
+#   "current_shop": {
+#     "id": 1737,
+#     "name": "المتجر",
+#     "state": { ... },
+#     "city": { ... }
+#   },
+#   "followed_shops": [ ... ]
+# }
+
+
+
+# create with only required fields
+# {
+#   "phone": "01207290621"
+# }
+
+# create with all fields
+# {
+#     "name": "test",
+#     "phone": "01207290621",
+#     "phone_2": "01207290621",
+#     "state_id": "test",
+#     "city_id": "test",
+#     "street": "test",
+#     "home": "test",
+#     "flat": "test",
+#     "note": "test"
+# }
