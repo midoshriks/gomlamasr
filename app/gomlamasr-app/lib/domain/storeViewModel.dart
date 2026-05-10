@@ -41,9 +41,30 @@ class StoreViewModel extends GetxController {
 
       if (savedStoreId != null) {
         currentStore.value = await api.fetchStoreWithBanners(savedStoreId);
+        final s = currentStore.value;
+        if (s != null) {
+          await localStorage.saveStoreDetails(s.storeNameEn ?? '');
+          await localStorage.saveStoreLogo(s.storeLogo);
+          await localStorage.saveStoreAddress(s.storeAddress);
+          await localStorage.saveStoreMeta(s.metaDescription);
+          await localStorage.saveWhatsappLink(s.whatsappLink);
+          await localStorage.saveFacebookLink(s.facebookLink);
+          await localStorage.saveTelegramLink(s.telegramLink);
+        }
       } else if (fetchedStores.isNotEmpty) {
         currentStore.value =
             await api.fetchStoreWithBanners(fetchedStores.first.id);
+        // ✅ أضف هنا
+        final s = currentStore.value;
+        if (s != null) {
+          await localStorage.saveStoreDetails(s.storeNameEn ?? '');
+          await localStorage.saveStoreLogo(s.storeLogo);
+          await localStorage.saveStoreAddress(s.storeAddress);
+          await localStorage.saveStoreMeta(s.metaDescription);
+          await localStorage.saveWhatsappLink(s.whatsappLink);
+          await localStorage.saveFacebookLink(s.facebookLink);
+          await localStorage.saveTelegramLink(s.telegramLink);
+        }
       }
 
       print("المتجر الحالي: ${currentStore.value?.storeNameEn}");
@@ -60,6 +81,12 @@ class StoreViewModel extends GetxController {
     localStorage.storeName = store.storeNameEn;
     localStorage.storeAddress = store.storeAddress;
     localStorage.storeLogo = store.storeLogo;
+
+    await localStorage.saveStoreAddress(store.storeAddress);
+    await localStorage.saveStoreMeta(store.metaDescription);
+    await localStorage.saveWhatsappLink(store.whatsappLink);
+    await localStorage.saveFacebookLink(store.facebookLink);
+    await localStorage.saveTelegramLink(store.telegramLink);
 
     // ✅ مسح السلة لما المتجر يتبدل
     if (Get.isRegistered<ShoppingCartViewModel>()) {

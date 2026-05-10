@@ -12,6 +12,7 @@ import 'package:gomlamasr/models/source/local/categorie_local_storage.dart';
 import 'package:gomlamasr/domain/productViewModel.dart';
 import 'package:gomlamasr/domain/categorieViewModel.dart';
 import 'package:gomlamasr/models/source/remote/api.dart';
+import 'package:gomlamasr/utils/app_snackbar.dart';
 import 'package:gomlamasr/views/home.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -104,6 +105,15 @@ class FavoriteStoresViewModel extends GetxController {
         Get.find<StoreViewModel>().currentStore.value = updatedStore;
         print(
             'currentStore updated: ${Get.find<StoreViewModel>().currentStore.value?.banners.length}'); // ← أضف
+
+        // ✅ حفظ كل البيانات
+        await customerStorage.saveStoreDetails(updatedStore.storeNameEn ?? '');
+        await customerStorage.saveStoreLogo(updatedStore.storeLogo);
+        await customerStorage.saveStoreAddress(updatedStore.storeAddress);
+        await customerStorage.saveStoreMeta(updatedStore.metaDescription);
+        await customerStorage.saveWhatsappLink(updatedStore.whatsappLink);
+        await customerStorage.saveFacebookLink(updatedStore.facebookLink);
+        await customerStorage.saveTelegramLink(updatedStore.telegramLink);
       }
     } catch (e) {
       print('refreshStore error: $e');
@@ -197,10 +207,30 @@ class FavoriteStoresViewModel extends GetxController {
       HomeScreen.goToPage(0);
 
       // 7) تحديث currentStore في StoreViewModel عشان البانرات تتغير
+      // if (Get.isRegistered<StoreViewModel>()) {
+      //   try {
+      //     final updatedStore = await api.fetchStoreWithBanners(code);
+      //     Get.find<StoreViewModel>().currentStore.value = updatedStore;
+      //   } catch (e) {
+      //     print('⚠️ Error updating currentStore: $e');
+      //   }
+      // }
+
+      // 7) تحديث currentStore في StoreViewModel عشان البانرات تتغير
       if (Get.isRegistered<StoreViewModel>()) {
         try {
           final updatedStore = await api.fetchStoreWithBanners(code);
           Get.find<StoreViewModel>().currentStore.value = updatedStore;
+
+          // ✅ احفظ من الـ API مش من الـ map — ده اللي فيه البيانات الكاملة
+          await customerStorage
+              .saveStoreDetails(updatedStore.storeNameEn ?? '');
+          await customerStorage.saveStoreLogo(updatedStore.storeLogo);
+          await customerStorage.saveStoreAddress(updatedStore.storeAddress);
+          await customerStorage.saveStoreMeta(updatedStore.metaDescription);
+          await customerStorage.saveWhatsappLink(updatedStore.whatsappLink);
+          await customerStorage.saveFacebookLink(updatedStore.facebookLink);
+          await customerStorage.saveTelegramLink(updatedStore.telegramLink);
         } catch (e) {
           print('⚠️ Error updating currentStore: $e');
         }
@@ -214,22 +244,26 @@ class FavoriteStoresViewModel extends GetxController {
         await Get.find<ProductViewModel>().getAllProductList(1);
       }
 
-      Get.snackbar(
-        'تم التبديل',
-        'أنت الآن تتصفح $storeName',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.green.withOpacity(0.2),
-        colorText: Colors.black,
-      );
+      // Get.snackbar(
+      //   'تم التبديل',
+      //   'أنت الآن تتصفح $storeName',
+      //   snackPosition: SnackPosition.BOTTOM,
+      //   backgroundColor: Colors.green.withOpacity(0.2),
+      //   colorText: Colors.black,
+      // );
+      // ✅ نجاح
+      AppSnackbar.success('أنت الآن تتصفح $storeName');
     } catch (e) {
       print('switchStore error => $e');
-      Get.snackbar(
-        'خطأ',
-        'حدث خطأ أثناء تبديل المتجر',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.red.withOpacity(0.15),
-        colorText: Colors.black,
-      );
+      // Get.snackbar(
+      //   'خطأ',
+      //   'حدث خطأ أثناء تبديل المتجر',
+      //   snackPosition: SnackPosition.BOTTOM,
+      //   backgroundColor: Colors.red.withOpacity(0.15),
+      //   colorText: Colors.black,
+      // );
+      // ✅ الجديد
+      AppSnackbar.error('حدث خطأ أثناء تبديل المتجر');
     } finally {
       isLoading.value = false;
     }

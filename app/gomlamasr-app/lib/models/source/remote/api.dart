@@ -83,8 +83,8 @@ class ApiImpl implements Api {
         onRequest: (options, handler) {
           options.queryParameters = {
             ...?options.queryParameters,
-            'db': 'uat',
-            // 'db': 'pro',
+            // 'db': 'uat',
+            'db': 'pro',
           };
           // print('📡 Request URL: ${options.uri.toString()}');
           handler.next(options); // Continue to the next handler

@@ -7,6 +7,7 @@ import 'package:gomlamasr/domain/storeViewModel.dart';
 import 'package:gomlamasr/models/dto/product.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../carousel.dart';
+import 'package:gomlamasr/utils/app_snackbar.dart';
 
 class StoreBannersSection extends StatelessWidget {
   const StoreBannersSection({Key? key}) : super(key: key);
@@ -19,11 +20,12 @@ class StoreBannersSection extends StatelessWidget {
       uri,
       mode: LaunchMode.externalApplication,
     )) {
-      Get.snackbar(
-        "خطأ",
-        "تعذر فتح الرابط",
-        snackPosition: SnackPosition.BOTTOM,
-      );
+      // Get.snackbar(
+      //   "خطأ",
+      //   "تعذر فتح الرابط",
+      //   snackPosition: SnackPosition.BOTTOM,
+      // );
+      AppSnackbar.error('تعذر فتح الرابط', title: 'خطأ');
     }
   }
 
@@ -140,7 +142,7 @@ class StoreBannersSection extends StatelessWidget {
         //     .map((b) => "https://gomlamasr.com/${b.path}")
         //     .toList();
 
-        final String baseUrl = Environment.environment == 'uat'
+        final String baseUrl = Environment.environment == 'pro'
             ? 'https://gomlamasr.com'
             : 'https://staging.gomlamasr.com';
 
@@ -153,6 +155,10 @@ class StoreBannersSection extends StatelessWidget {
               '${currentStore.banners.map((b) => b.id).join()}_${currentStore.banners.length}'),
 
           bannerUrls: bannerUrls,
+          // ✅ أضف السطر ده بس
+          hasLinkFlags:
+              currentStore.banners.map((b) => b.linkType != null).toList(),
+
           onBannerTap: (index) async {
             try {
               final banner = currentStore.banners[index];
@@ -190,11 +196,13 @@ class StoreBannersSection extends StatelessWidget {
                 }
 
                 if (product == null) {
-                  Get.snackbar(
-                    "تنبيه",
-                    "تعذر تحميل بيانات المنتج",
-                    snackPosition: SnackPosition.BOTTOM,
-                  );
+                  // Get.snackbar(
+                  //   "تنبيه",
+                  //   "تعذر تحميل بيانات المنتج",
+                  //   snackPosition: SnackPosition.BOTTOM,
+                  // );
+                  AppSnackbar.warning('تعذر تحميل بيانات المنتج',
+                      title: 'تنبيه');
                   return;
                 }
 
@@ -218,11 +226,12 @@ class StoreBannersSection extends StatelessWidget {
                 Get.back();
               }
 
-              Get.snackbar(
-                "تنبيه",
-                "حدث خطأ أثناء فتح المنتج",
-                snackPosition: SnackPosition.BOTTOM,
-              );
+              // Get.snackbar(
+              //   "تنبيه",
+              //   "حدث خطأ أثناء فتح المنتج",
+              //   snackPosition: SnackPosition.BOTTOM,
+              // );
+              AppSnackbar.warning('حدث خطأ أثناء فتح المنتج', title: 'تنبيه');
             }
           },
         );

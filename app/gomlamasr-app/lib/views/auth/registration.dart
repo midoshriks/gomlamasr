@@ -888,6 +888,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     );
   }
 }
+
 // ========= ASSETS CODE =============
 // // lib/views/registration.dart
 // import 'dart:io';

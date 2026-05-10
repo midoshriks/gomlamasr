@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:gomlamasr/domain/registrationViewModel.dart';
 import 'package:gomlamasr/models/source/remote/api.dart';
+import 'package:gomlamasr/utils/app_snackbar.dart';
 import 'package:gomlamasr/views/common_widgets/custom_appbar.dart';
 import 'package:gomlamasr/domain/FavoriteStoresViewModel.dart';
 
@@ -118,11 +119,14 @@ class FavoriteStoresScreen extends StatelessWidget {
                           ? rawCode
                           : int.tryParse(rawCode.toString());
                       if (code == null) {
-                        Get.snackbar('خطأ', 'كود المتجر غير صحيح');
+                        // Get.snackbar('خطأ', 'كود المتجر غير صحيح');
+                        AppSnackbar.error('كود المتجر غير صحيح');
                         return;
                       }
                       await vm.removeStore(code);
-                      Get.snackbar('تم', 'تم حذف المتجر');
+                      // Get.snackbar('تم', 'تم حذف المتجر');
+                      // ✅ نجاح
+                      AppSnackbar.success('تم حذف المتجر');
                     },
                     child: Card(
                       elevation: 2,
@@ -249,7 +253,9 @@ class FavoriteStoresScreen extends StatelessWidget {
             onPressed: () async {
               final code = int.tryParse(controller.text.trim());
               if (code == null) {
-                Get.snackbar('خطأ', 'كود غير صحيح');
+                // Get.snackbar('خطأ', 'كود غير صحيح');
+                AppSnackbar.error('كود غير صحيح');
+
                 return;
               }
 
@@ -264,7 +270,9 @@ class FavoriteStoresScreen extends StatelessWidget {
 
                 if (store == null) {
                   vm.isLoading.value = false;
-                  Get.snackbar('خطأ', 'المتجر غير موجود');
+                  // Get.snackbar('خطأ', 'المتجر غير موجود');
+                  AppSnackbar.error('المتجر غير موجود');
+
                   return;
                 }
 
@@ -315,7 +323,8 @@ class FavoriteStoresScreen extends StatelessWidget {
                 await vm.loadFromServer();
               } catch (e) {
                 print('❌ Error adding store: $e');
-                Get.snackbar('خطأ', 'حدث خطأ أثناء إضافة المتجر');
+                // Get.snackbar('خطأ', 'حدث خطأ أثناء إضافة المتجر');
+                AppSnackbar.error('حدث خطأ أثناء إضافة المتجر');
               } finally {
                 vm.isLoading.value = false;
               }

@@ -7,6 +7,7 @@ import 'package:gomlamasr/models/source/local/customer_local_storage.dart';
 import 'package:gomlamasr/models/source/local/store_local_storage.dart';
 import 'package:gomlamasr/domain/storeViewModel.dart';
 import 'package:gomlamasr/domain/registrationViewModel.dart';
+import 'package:gomlamasr/utils/app_snackbar.dart';
 
 class LoginViewModel extends GetxController {
   final CustomerLocalStorage localStorage;
@@ -26,7 +27,7 @@ class LoginViewModel extends GetxController {
       onRequest: (options, handler) {
         options.queryParameters = {
           ...?options.queryParameters,
-          'db': Environment.environment == 'uat' ? 'pro' : 'uat',
+          'db': Environment.environment == 'pro' ? 'pro' : 'uat',
         };
         print('📡 LOGIN Request URL: ${options.uri.toString()}');
         handler.next(options);
@@ -99,24 +100,18 @@ class LoginViewModel extends GetxController {
     print('🔑 password length: ${password.length}');
 
     if (phone.isEmpty || phone.length < 11) {
-      Get.snackbar('خطأ', 'من فضلك أدخل رقم هاتف صحيح',
-          snackPosition: SnackPosition.BOTTOM);
+      // Get.snackbar('خطأ', 'من فضلك أدخل رقم هاتف صحيح',
+      //     snackPosition: SnackPosition.BOTTOM);
+      AppSnackbar.warning('من فضلك أدخل رقم هاتف صحيح');
       return;
     }
     if (password.isEmpty || password.length < 6) {
-      // Get.snackbar('خطأ', 'كلمة المرور لازم تكون 6 أحرف على الأقل',
-      //     snackPosition: SnackPosition.BOTTOM);
-      Get.snackbar(
-        'خطأ في كلمة المرور',
-        'يجب أن تتكون كلمة المرور من 6 أحرف على الأقل',
-        snackPosition: SnackPosition.BOTTOM,
-        // backgroundColor: Colors.red.shade800,
-        // colorText: Colors.white,
-        // icon: const Icon(Icons.lock_outline, color: Colors.white),
-        // duration: const Duration(seconds: 3),
-        // margin: const EdgeInsets.all(12),
-        // borderRadius: 12,
-      );
+      // Get.snackbar(
+      //   'خطأ في كلمة المرور',
+      //   'يجب أن تتكون كلمة المرور من 6 أحرف على الأقل',
+      //   snackPosition: SnackPosition.BOTTOM,
+      // );
+      AppSnackbar.warning('يجب أن تتكون كلمة المرور من 6 أحرف على الأقل');
       return;
     }
 
@@ -175,14 +170,14 @@ class LoginViewModel extends GetxController {
           await _askForStoreCode();
         }
 
-        Get.snackbar(
-          'تم',
-          data['message']?.toString() ?? 'تم تسجيل الدخول',
-          backgroundColor: Colors.green.withOpacity(0.2),
-          colorText: Colors.black,
-          snackPosition: SnackPosition.TOP,
-        );
-
+        // Get.snackbar(
+        //   'تم',
+        //   data['message']?.toString() ?? 'تم تسجيل الدخول',
+        //   backgroundColor: Colors.green.withOpacity(0.2),
+        //   colorText: Colors.black,
+        //   snackPosition: SnackPosition.TOP,
+        // );
+        AppSnackbar.success(data['message']?.toString() ?? 'تم تسجيل الدخول');
         Get.offAllNamed('/dashboard');
       } else {
         _handleErrorResponse(response.data);
@@ -194,14 +189,15 @@ class LoginViewModel extends GetxController {
       if (e.type == DioExceptionType.connectionTimeout ||
           e.type == DioExceptionType.receiveTimeout ||
           e.type == DioExceptionType.connectionError) {
-        Get.snackbar(
-          'خطأ في الاتصال',
-          'مفيش اتصال بالإنترنت، تحقق من الشبكة.',
-          snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: Colors.orange.withOpacity(0.2),
-          colorText: Colors.black,
-          icon: const Icon(Icons.wifi_off, color: Colors.orange),
-        );
+        // Get.snackbar(
+        //   'خطأ في الاتصال',
+        //   'مفيش اتصال بالإنترنت، تحقق من الشبكة.',
+        //   snackPosition: SnackPosition.BOTTOM,
+        //   backgroundColor: Colors.orange.withOpacity(0.2),
+        //   colorText: Colors.black,
+        //   icon: const Icon(Icons.wifi_off, color: Colors.orange),
+        // );
+        AppSnackbar.warning('مفيش اتصال بالإنترنت، تحقق من الشبكة.');
       } else {
         _handleErrorResponse(e.response?.data);
       }
@@ -214,8 +210,9 @@ class LoginViewModel extends GetxController {
     catch (e, stackTrace) {
       print('❌ Login General error: $e');
       print('❌ Stack: $stackTrace');
-      Get.snackbar('خطأ', 'حدث خطأ غير متوقع',
-          snackPosition: SnackPosition.BOTTOM);
+      // Get.snackbar('خطأ', 'حدث خطأ غير متوقع',
+      //     snackPosition: SnackPosition.BOTTOM);
+      AppSnackbar.error('حدث خطأ غير متوقع');
     } finally {
       isLoading.value = false;
     }
@@ -342,8 +339,9 @@ class LoginViewModel extends GetxController {
             onPressed: () {
               final code = storeCodeInputController.text.trim();
               if (code.isEmpty) {
-                Get.snackbar('خطأ', 'من فضلك أدخل كود المتجر',
-                    snackPosition: SnackPosition.BOTTOM);
+                // Get.snackbar('خطأ', 'من فضلك أدخل كود المتجر',
+                //     snackPosition: SnackPosition.BOTTOM);
+                AppSnackbar.error('من فضلك أدخل كود المتجر');
                 return;
               }
               Get.back(result: code);
@@ -360,8 +358,9 @@ class LoginViewModel extends GetxController {
       if (storeId != null) {
         await _changeShopOnServer(storeId);
       } else {
-        Get.snackbar('خطأ', 'كود المتجر غير صحيح',
-            snackPosition: SnackPosition.BOTTOM);
+        // Get.snackbar('خطأ', 'كود المتجر غير صحيح',
+        //     snackPosition: SnackPosition.BOTTOM);
+        AppSnackbar.error('كود المتجر غير صحيح');
         await _askForStoreCode();
       }
     }
@@ -397,22 +396,25 @@ class LoginViewModel extends GetxController {
       final currentShop = res['current_shop'];
       if (currentShop is Map<String, dynamic>) {
         await _saveCurrentShop(currentShop);
-        Get.snackbar(
-          'تم',
-          'تم تحديد المتجر بنجاح',
-          backgroundColor: Colors.green.withOpacity(0.2),
-          colorText: Colors.black,
-          snackPosition: SnackPosition.TOP,
-        );
+        // Get.snackbar(
+        //   'تم',
+        //   'تم تحديد المتجر بنجاح',
+        //   backgroundColor: Colors.green.withOpacity(0.2),
+        //   colorText: Colors.black,
+        //   snackPosition: SnackPosition.TOP,
+        // );
+        AppSnackbar.success('تم تحديد المتجر بنجاح');
       } else {
-        Get.snackbar('خطأ', 'لم يتم العثور على المتجر بهذا الكود',
-            snackPosition: SnackPosition.BOTTOM);
+        // Get.snackbar('خطأ', 'لم يتم العثور على المتجر بهذا الكود',
+        //     snackPosition: SnackPosition.BOTTOM);
+        AppSnackbar.error('لم يتم العثور على المتجر بهذا الكود');
         await _askForStoreCode();
       }
     } catch (e) {
       print('❌ Error changing shop: $e');
-      Get.snackbar('خطأ', 'حدث خطأ أثناء جلب بيانات المتجر',
-          snackPosition: SnackPosition.BOTTOM);
+      // Get.snackbar('خطأ', 'حدث خطأ أثناء جلب بيانات المتجر',
+      //     snackPosition: SnackPosition.BOTTOM);
+      AppSnackbar.error('حدث خطأ أثناء جلب بيانات المتجر');
       await _askForStoreCode();
     }
   }
@@ -460,436 +462,10 @@ class LoginViewModel extends GetxController {
       }
     }
 
-    Get.snackbar('خطأ', message,
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.red.withOpacity(0.2),
-        colorText: Colors.black);
+    // Get.snackbar('خطأ', message,
+    //     snackPosition: SnackPosition.BOTTOM,
+    //     backgroundColor: Colors.red.withOpacity(0.2),
+    //     colorText: Colors.black);
+    AppSnackbar.error(message);
   }
-
-  // void _handleErrorResponse(dynamic responseData) {
-  //   String message = 'فشل في تسجيل الدخول';
-
-  //   if (responseData is Map<String, dynamic>) {
-  //     if (responseData['errors'] != null && responseData['errors'] is Map) {
-  //       try {
-  //         final errors = responseData['errors'] as Map<String, dynamic>;
-  //         final firstField = errors.keys.first;
-  //         final firstError = errors[firstField];
-
-  //         if (firstError is List && firstError.isNotEmpty) {
-  //           message = firstError.first.toString();
-  //         } else if (firstError is String) {
-  //           message = firstError;
-  //         }
-  //       } catch (e) {
-  //         print('⚠️ Error parsing errors: $e');
-  //       }
-  //     }
-
-  //     if (message == 'فشل في تسجيل الدخول' && responseData['message'] != null) {
-  //       message = responseData['message'].toString();
-  //     }
-  //   } else if (responseData is String) {
-  //     if (responseData.contains('Redirecting')) {
-  //       message = 'خطأ في الاتصال بالخادم - تحقق من الإنترنت';
-  //     } else {
-  //       message = 'رقم الهاتف أو كلمة المرور غير صحيحة';
-  //     }
-  //   }
-
-  //   Get.snackbar('خطأ', message,
-  //       snackPosition: SnackPosition.BOTTOM,
-  //       backgroundColor: Colors.red.withOpacity(0.2),
-  //       colorText: Colors.black);
-  // }
 }
-// ==================================================
-
-// import 'package:dio/dio.dart';
-// import 'package:flutter/material.dart';
-// import 'package:get/get.dart';
-// import 'package:gomlamasr/models/dto/customer_dto.dart';
-// import 'package:gomlamasr/models/source/local/customer_local_storage.dart';
-// import 'package:gomlamasr/domain/registrationViewModel.dart';
-// import 'package:gomlamasr/domain/storeViewModel.dart';
-// import 'package:shared_preferences/shared_preferences.dart';
-
-// class LoginViewModel extends GetxController {
-//   final CustomerLocalStorage localStorage;
-//   final Dio _dio;
-
-//   LoginViewModel({required this.localStorage, Dio? dio})
-//       : _dio = dio ??
-//             Dio(BaseOptions(
-//               baseUrl: 'https://uat-api.gomlamasr.com/api',
-//               followRedirects:
-//                   false, // ✅ منع الـ redirect عشان نشوف الخطأ الحقيقي
-//               validateStatus: (status) =>
-//                   status! < 500, // ✅ قبول كل الـ status codes تحت 500
-//             )) {
-//     _dio.interceptors.add(InterceptorsWrapper(
-//       onRequest: (options, handler) {
-//         // ✅ إضافة db parameter لكل request
-//         options.queryParameters = {
-//           ...?options.queryParameters,
-//           'db': Environment.environment == 'pro' ? 'pro' : 'uat',
-//         };
-//         print('📡 LOGIN Request URL: ${options.uri.toString()}');
-//         handler.next(options);
-//       },
-//     ));
-//   }
-
-//   final TextEditingController phoneController = TextEditingController();
-//   final TextEditingController passwordController = TextEditingController();
-//   final RxBool isLoading = false.obs;
-//   final RxBool obscurePassword = true.obs;
-
-//   @override
-//   void onInit() {
-//     super.onInit();
-//     // ✅ مسح الحقول عند فتح الشاشة
-//     clearFields();
-//   }
-
-//   @override
-//   void onClose() {
-//     phoneController.dispose();
-//     passwordController.dispose();
-//     super.onClose();
-//   }
-
-//   // ✅ مسح الحقول
-//   void clearFields() {
-//     phoneController.clear();
-//     passwordController.clear();
-//     obscurePassword.value = true;
-//   }
-
-//   String _formatPhone(String phone) {
-//     var s = phone.trim();
-//     if (s.startsWith('+20')) return s.replaceFirst('+20', '0');
-//     return s;
-//   }
-
-//   Future<void> login() async {
-//     final phone = _formatPhone(phoneController.text);
-//     final password = passwordController.text.trim();
-
-//     print('📱 phone: $phone');
-//     print('🔑 password: $password');
-//     print('🌐 url: ${_dio.options.baseUrl}/customer/login');
-
-//     if (phone.isEmpty || phone.length < 11) {
-//       Get.snackbar('خطأ', 'من فضلك أدخل رقم هاتف صحيح',
-//           snackPosition: SnackPosition.BOTTOM);
-//       return;
-//     }
-//     if (password.isEmpty || password.length < 6) {
-//       Get.snackbar('خطأ', 'كلمة المرور لازم تكون 6 أحرف على الأقل',
-//           snackPosition: SnackPosition.BOTTOM);
-//       return;
-//     }
-
-//     isLoading.value = true;
-//     try {
-//       final response = await _dio.post(
-//         '/customer/login',
-//         data: {
-//           'phone': phone,
-//           'password': password,
-//         },
-//       );
-
-//       print('✅ Response status: ${response.statusCode}');
-//       print('✅ Response data type: ${response.data.runtimeType}');
-//       print('✅ Response data: ${response.data}');
-
-//       // ✅ التأكد من إن الـ response ناجح
-//       if (response.statusCode == 200 && response.data is Map) {
-//         final data = response.data;
-//         final customerData = data['customer'] as Map<String, dynamic>;
-//         customerData['token'] =
-//             data['token']; // ✅ دمج الـ token مع الـ customer
-
-//         final customer = CustomerDto.fromJson(customerData);
-//         await localStorage.saveCustomer(customer);
-
-//         // 🔹 جلب آخر متجر كان المستخدم مسجل فيه
-//         await _loadLastStoreData();
-
-//         Get.snackbar('تم', data['message'] ?? 'تم تسجيل الدخول',
-//             backgroundColor: Colors.green.withOpacity(0.2),
-//             colorText: Colors.black,
-//             snackPosition: SnackPosition.TOP);
-
-//         Get.offAllNamed('/dashboard');
-//       } else if (response.statusCode == 302) {
-//         // ✅ Redirect - معناه في مشكلة في الـ URL
-//         Get.snackbar('خطأ', 'خطأ في الاتصال بالخادم',
-//             snackPosition: SnackPosition.BOTTOM);
-//       } else {
-//         // ✅ أي status code تاني
-//         _handleErrorResponse(response.data);
-//       }
-//     } on DioException catch (e) {
-//       print('❌ DioException: ${e.response?.statusCode}');
-//       print('❌ Response data type: ${e.response?.data.runtimeType}');
-//       print('❌ Response data: ${e.response?.data}');
-
-//       // ✅ معالجة الأخطاء بشكل صحيح
-//       String message = 'فشل في تسجيل الدخول';
-
-//       if (e.response?.data != null) {
-//         final responseData = e.response!.data;
-
-//         // ✅ تأكد إن الـ response هو Map مش String (HTML)
-//         if (responseData is Map<String, dynamic>) {
-//           // جرب تاخد الرسالة من errors أولاً
-//           if (responseData['errors'] != null && responseData['errors'] is Map) {
-//             try {
-//               final errors = responseData['errors'] as Map<String, dynamic>;
-//               // خد أول error من أول field
-//               final firstField = errors.keys.first;
-//               final firstError = errors[firstField];
-
-//               if (firstError is List && firstError.isNotEmpty) {
-//                 message = firstError.first.toString();
-//               } else if (firstError is String) {
-//                 message = firstError;
-//               }
-//             } catch (parseError) {
-//               print('⚠️ Error parsing errors: $parseError');
-//             }
-//           }
-
-//           // لو مفيش errors، خد الـ message مباشرة
-//           if (message == 'فشل في تسجيل الدخول' &&
-//               responseData['message'] != null) {
-//             message = responseData['message'].toString();
-//           }
-//         } else if (responseData is String) {
-//           // ✅ لو الـ response HTML (redirect)
-//           if (responseData.contains('Redirecting')) {
-//             message = 'خطأ في الاتصال بالخادم - تحقق من الإنترنت';
-//           } else {
-//             message = 'رقم الهاتف أو كلمة المرور غير صحيحة';
-//           }
-//         }
-//       }
-
-//       Get.snackbar('خطأ', message,
-//           snackPosition: SnackPosition.BOTTOM,
-//           backgroundColor: Colors.red.withOpacity(0.2),
-//           colorText: Colors.black);
-//     } catch (e) {
-//       print('❌ General Exception: $e');
-//       Get.snackbar('خطأ', e.toString(), snackPosition: SnackPosition.BOTTOM);
-//     } finally {
-//       isLoading.value = false;
-//     }
-//   }
-
-//   // 🔹 جلب بيانات آخر متجر كان المستخدم مسجل فيه
-//   Future<void> _loadLastStoreData() async {
-//     try {
-//       final prefs = await SharedPreferences.getInstance();
-//       final lastStoreId = prefs.getInt('store_id');
-
-//       print('🏪 Last Store ID: $lastStoreId');
-
-//       if (lastStoreId != null && lastStoreId > 0) {
-//         // ✅ جلب بيانات المتجر من السيرفر
-//         final response = await _dio.get('/store/$lastStoreId');
-//         final store = response.data?['store'];
-
-//         if (response.statusCode == 200 && store != null) {
-//           final storeName = store['store_name_en'] ?? 'اسم المتجر غير معروف';
-//           final storeLogo = store['store_logo'];
-//           final storeAddress = store['address'] ?? '';
-//           final storeMeta = store['meta_description'] ?? '';
-//           final facebookLink = store['facebook_link'] ?? '';
-//           final telegramLink = store['telegram_link'] ?? '';
-//           final whatsappLink = store['whatsapp_link'] ?? '';
-
-//           // ✅ حفظ بيانات المتجر
-//           await localStorage.saveStoreId(lastStoreId);
-//           await localStorage.saveStoreDetails(storeName);
-//           await localStorage.saveStoreLogo(storeLogo);
-//           await localStorage.saveStoreAddress(storeAddress);
-//           await localStorage.saveStoreMeta(storeMeta);
-//           await localStorage.saveFacebookLink(facebookLink);
-//           await localStorage.saveTelegramLink(telegramLink);
-//           await localStorage.saveWhatsappLink(whatsappLink);
-
-//           print('✅ Store data loaded: $storeName');
-
-//           // 🔹 تحديث StoreViewModel
-//           if (Get.isRegistered<StoreViewModel>()) {
-//             final storeVM = Get.find<StoreViewModel>();
-//             storeVM.loadStores();
-//           }
-//         } else {
-//           print('⚠️ Store not found, store_id: $lastStoreId');
-//           // ✅ المتجر مش موجود - اطلب كود متجر جديد
-//           await _askForStoreCode();
-//         }
-//       } else {
-//         print('⚠️ No last store found');
-//         // ✅ مفيش متجر محفوظ - اطلب كود المتجر
-//         await _askForStoreCode();
-//       }
-//     } catch (e) {
-//       print('❌ Error loading store data: $e');
-//       // ✅ لو فشل جلب المتجر - اطلب كود متجر جديد
-//       await _askForStoreCode();
-//     }
-//   }
-
-//   // ✅ نافذة طلب كود المتجر
-//   Future<void> _askForStoreCode() async {
-//     final storeCodeInputController = TextEditingController();
-
-//     final storeCode = await Get.dialog<String>(
-//       AlertDialog(
-//         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-//         title: const Text('إدخال كود المتجر',
-//             style: TextStyle(fontWeight: FontWeight.bold)),
-//         content: Column(
-//           mainAxisSize: MainAxisSize.min,
-//           children: [
-//             const Text('من فضلك أدخل كود المتجر للمتابعة'),
-//             const SizedBox(height: 16),
-//             TextField(
-//               controller: storeCodeInputController,
-//               keyboardType: TextInputType.number,
-//               autofocus: true,
-//               decoration: InputDecoration(
-//                 labelText: 'كود المتجر',
-//                 hintText: 'مثال: 1737',
-//                 border: OutlineInputBorder(
-//                   borderRadius: BorderRadius.circular(12),
-//                 ),
-//                 prefixIcon: const Icon(Icons.store),
-//               ),
-//             ),
-//           ],
-//         ),
-//         actions: [
-//           ElevatedButton(
-//             style: ElevatedButton.styleFrom(
-//                 backgroundColor: Get.theme.primaryColor),
-//             onPressed: () {
-//               final code = storeCodeInputController.text.trim();
-//               if (code.isEmpty) {
-//                 Get.snackbar('خطأ', 'من فضلك أدخل كود المتجر',
-//                     snackPosition: SnackPosition.BOTTOM);
-//                 return;
-//               }
-//               Get.back(result: code);
-//             },
-//             child: const Text('تأكيد', style: TextStyle(color: Colors.white)),
-//           ),
-//         ],
-//       ),
-//       barrierDismissible: false,
-//     );
-
-//     if (storeCode != null && storeCode.isNotEmpty) {
-//       final storeId = int.tryParse(storeCode);
-//       if (storeId != null) {
-//         await _fetchAndSaveStoreData(storeId);
-//       } else {
-//         Get.snackbar('خطأ', 'كود المتجر غير صحيح',
-//             snackPosition: SnackPosition.BOTTOM);
-//         await _askForStoreCode(); // إعادة السؤال
-//       }
-//     }
-//   }
-
-//   // ✅ جلب وحفظ بيانات المتجر
-//   Future<void> _fetchAndSaveStoreData(int storeId) async {
-//     try {
-//       isLoading.value = true;
-
-//       final response = await _dio.get('/store/$storeId');
-//       final store = response.data?['store'];
-
-//       if (response.statusCode == 200 && store != null) {
-//         final storeName = store['store_name_en'] ?? 'اسم المتجر غير معروف';
-//         final storeLogo = store['store_logo'];
-//         final storeAddress = store['address'] ?? '';
-//         final storeMeta = store['meta_description'] ?? '';
-//         final facebookLink = store['facebook_link'] ?? '';
-//         final telegramLink = store['telegram_link'] ?? '';
-//         final whatsappLink = store['whatsapp_link'] ?? '';
-
-//         // ✅ حفظ بيانات المتجر
-//         await localStorage.saveStoreId(storeId);
-//         await localStorage.saveStoreDetails(storeName);
-//         await localStorage.saveStoreLogo(storeLogo);
-//         await localStorage.saveStoreAddress(storeAddress);
-//         await localStorage.saveStoreMeta(storeMeta);
-//         await localStorage.saveFacebookLink(facebookLink);
-//         await localStorage.saveTelegramLink(telegramLink);
-//         await localStorage.saveWhatsappLink(whatsappLink);
-
-//         print('✅ Store data saved: $storeName');
-
-//         // 🔹 تحديث StoreViewModel
-//         if (Get.isRegistered<StoreViewModel>()) {
-//           final storeVM = Get.find<StoreViewModel>();
-//           storeVM.loadStores();
-//         }
-
-//         Get.snackbar('تم', 'تم تحديد المتجر بنجاح',
-//             backgroundColor: Colors.green.withOpacity(0.2),
-//             colorText: Colors.black,
-//             snackPosition: SnackPosition.TOP);
-//       } else {
-//         Get.snackbar('خطأ', 'لم يتم العثور على المتجر بهذا الكود',
-//             snackPosition: SnackPosition.BOTTOM);
-//         await _askForStoreCode(); // إعادة السؤال
-//       }
-//     } catch (e) {
-//       Get.snackbar('خطأ', 'حدث خطأ أثناء جلب بيانات المتجر',
-//           snackPosition: SnackPosition.BOTTOM);
-//       print('❌ Error fetching store: $e');
-//       await _askForStoreCode(); // إعادة السؤال
-//     } finally {
-//       isLoading.value = false;
-//     }
-//   }
-
-//   // ✅ دالة مساعدة لمعالجة الأخطاء
-//   void _handleErrorResponse(dynamic responseData) {
-//     String message = 'فشل في تسجيل الدخول';
-
-//     if (responseData is Map<String, dynamic>) {
-//       if (responseData['errors'] != null && responseData['errors'] is Map) {
-//         try {
-//           final errors = responseData['errors'] as Map<String, dynamic>;
-//           final firstField = errors.keys.first;
-//           final firstError = errors[firstField];
-
-//           if (firstError is List && firstError.isNotEmpty) {
-//             message = firstError.first.toString();
-//           } else if (firstError is String) {
-//             message = firstError;
-//           }
-//         } catch (e) {
-//           print('⚠️ Error parsing errors: $e');
-//         }
-//       }
-
-//       if (message == 'فشل في تسجيل الدخول' && responseData['message'] != null) {
-//         message = responseData['message'].toString();
-//       }
-//     }
-
-//     Get.snackbar('خطأ', message,
-//         snackPosition: SnackPosition.BOTTOM,
-//         backgroundColor: Colors.red.withOpacity(0.2),
-//         colorText: Colors.black);
-//   }
-// }

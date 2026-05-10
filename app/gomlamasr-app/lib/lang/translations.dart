@@ -97,7 +97,7 @@ class MyTranslations extends Translations {
           'pasta_rice': 'مكرونة وأرز',
           'home_supplies': 'مستلزمات منزلية',
           'woman_care': 'عناية المرأة',
-          'see_all': 'شاهد الكل',
+          'see_all': 'أكتشف المزيد',
           'settings': 'الأعدادات',
           'home': 'الرئسية',
           'What_are_u_looking_for': 'نفسك في أية ',
