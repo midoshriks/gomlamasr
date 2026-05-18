@@ -12,6 +12,7 @@ class Product {
   String? brand;
   String? storehouse;
   String? shopName;
+  int? merchantId; // ✅ جديد
   String? offerName;
   int? offerLimit;
   String? description;
@@ -34,6 +35,7 @@ class Product {
     this.brand,
     this.storehouse,
     this.shopName,
+    this.merchantId, // ✅ جديد
     this.offerName,
     this.offerLimit,
     this.description,
@@ -63,6 +65,9 @@ class Product {
       brand: json['brand']?.toString(),
       storehouse: json['storehouse']?.toString(),
       shopName: json['shop_name']?.toString(),
+      merchantId: json['merchant_id'] is int // ✅ جديد
+          ? json['merchant_id']
+          : int.tryParse(json['merchant_id']?.toString() ?? ''),
       offerName: json['offer_name']?.toString(),
       offerLimit: json['offer_limit'] is int
           ? json['offer_limit']
@@ -96,6 +101,7 @@ class Product {
       'brand': brand,
       'storehouse': storehouse,
       'shop_name': shopName,
+      'merchant_id': merchantId, // ✅ جديد
       'offer_name': offerName,
       'offer_limit': offerLimit,
       'description': description,

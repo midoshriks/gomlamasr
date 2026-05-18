@@ -41,7 +41,7 @@ class RegistrationViewModel extends GetxController {
         onRequest: (options, handler) {
           options.queryParameters = {
             ...?options.queryParameters,
-            'db': Environment.environment == 'pro' ? 'pro' : 'uat',
+            'db': Environment.environment == 'uat' ? 'pro' : 'uat',
           };
           print('📡 LOGIN Request URL: ${options.uri.toString()}');
           handler.next(options);
@@ -61,6 +61,7 @@ class RegistrationViewModel extends GetxController {
   final RxString phoneInternational = ''.obs;
   final RxString phoneToSend = ''.obs;
   final RxBool isLoading = false.obs;
+  final RxInt profileUpdated = 0.obs;
 
   // ✅ Storage keys
   final String _kCustomer = 'customer';
@@ -427,7 +428,7 @@ class RegistrationViewModel extends GetxController {
         customerJson['token'] = token;
         final customer = CustomerDto.fromJson(customerJson);
         await localStorage.saveCustomer(customer);
-
+        profileUpdated.value++;
         await _checkStoreBeforeContinue(inputStoreId);
       } else {
         final errorCode = res['error_code']?.toString() ?? '';

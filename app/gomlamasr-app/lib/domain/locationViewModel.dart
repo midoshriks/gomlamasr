@@ -16,7 +16,7 @@ class LocationViewModel extends GetxController {
       final response = await Dio().get(
         'https://uat-api.gomlamasr.com/api/cities',
         queryParameters: {
-          'db': Environment.environment == 'pro' ? 'pro' : 'uat',
+          'db': Environment.environment == 'uat' ? 'pro' : 'uat',
         },
       );
 

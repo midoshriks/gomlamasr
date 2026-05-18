@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:gomlamasr/domain/FavoriteStoresViewModel.dart';
 // import 'package:gomlamasr/constants/assets.dart';
 import 'package:gomlamasr/domain/productViewModel.dart';
+import 'package:gomlamasr/domain/storeViewModel.dart';
 import 'package:gomlamasr/models/dto/customer_dto.dart';
 // import 'package:gomlamasr/domain/storeViewModel.dart';
 // import 'package:gomlamasr/domain/storeViewModel.dart';
@@ -121,12 +122,13 @@ class _DashboardScreenState extends State<DashboardScreen>
     // WidgetsBinding.instance.addPostFrameCallback((_) {
     //   categorieViewModel.getAllCategories();
     // });
-    _customer =
-        Get.find<CustomerLocalStorage>().getCustomer(); // ← السطر الجديد بس
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      categorieViewModel.getAllCategories();
-      productViewModel.getAllProductList(1);
-    });
+    // _customer =
+    //     Get.find<CustomerLocalStorage>().getCustomer(); // ← السطر الجديد بس
+    // WidgetsBinding.instance.addPostFrameCallback((_) {
+    //   categorieViewModel.getAllCategories();
+    //   productViewModel.getAllProductList(1);
+    // });
+    _customer = Get.find<CustomerLocalStorage>().getCustomer();
   }
 
   @override
@@ -143,13 +145,15 @@ class _DashboardScreenState extends State<DashboardScreen>
       _customer = Get.find<CustomerLocalStorage>().getCustomer();
     });
 
-    // 2. refresh categories (بتمسح الكاش وتجيب من الـ API)
+    // 2. refresh store + banners
+    if (Get.isRegistered<FavoriteStoresViewModel>()) {
+      await Get.find<FavoriteStoresViewModel>().refreshStore();
+    }
+    // 3. refresh categories
     await categorieViewModel.refreshCategories();
 
+    // 4. refresh products
     await productViewModel.refreshProducts();
-    // 3. refresh products من الصفحة الأولى
-    // productViewModel.page.value = 1;
-    // await productViewModel.getAllProductList(1);
   }
 
   @override

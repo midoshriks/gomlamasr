@@ -12,13 +12,11 @@ class ProductRepositoryImpl implements ProductRepository {
   })  : _api = api,
         _localStorage = localStorage;
 
-  // في ProductRepositoryImpl — غيّر الـ method كلها:
   @override
   Future<List<Product>> getAllProductList({
     required int page,
-    Map<String, dynamic>? locationFilter, // ← أضف
+    Map<String, dynamic>? locationFilter,
   }) async {
-    // ⚠️ لو في locationFilter، bypass الكاش عشان الفلتر يشتغل
     if (locationFilter == null || locationFilter.isEmpty) {
       final cachedList = _localStorage.loadProductList(page: page);
       if (cachedList.isNotEmpty) return cachedList;
@@ -26,7 +24,7 @@ class ProductRepositoryImpl implements ProductRepository {
 
     final fetchedList = await _api.loadProductList(
       page: page,
-      locationFilter: locationFilter, // ← أضف
+      locationFilter: locationFilter,
     );
 
     if (locationFilter == null || locationFilter.isEmpty) {
@@ -39,9 +37,7 @@ class ProductRepositoryImpl implements ProductRepository {
   @override
   Future<Product?> getProductByid({required BigInt id}) async {
     final cachedProduct = _localStorage.loadProductById(id: id);
-    if (cachedProduct != null) {
-      return cachedProduct;
-    }
+    if (cachedProduct != null) return cachedProduct;
 
     final fetchedProduct = await _api.loadProductById(id: id);
 
@@ -77,29 +73,42 @@ class ProductRepositoryImpl implements ProductRepository {
   Future<List<Product>> getProductsBySubcategory({
     required int subcategoryId,
     required int page,
-    Map<String, dynamic>? locationFilter, // ← أضف
+    Map<String, dynamic>? locationFilter,
   }) async {
     return await _api.ProductsBySubcategory(
       subcategoryId: subcategoryId,
       page: page,
-      locationFilter: locationFilter, // ← أضف
+      locationFilter: locationFilter,
+    );
+  }
+
+  @override
+  Future<List<Product>> getMerchantProducts({
+    required int merchantId,
+    int page = 1,
+  }) async {
+    return await _api.loadMerchantProducts(
+      merchantId: merchantId,
+      page: page,
     );
   }
 }
 
 abstract class ProductRepository {
-  // Future<List<Product>> getAllProductList({required int page});
   Future<List<Product>> getAllProductList({
     required int page,
-    Map<String, dynamic>? locationFilter, // ← أضف
+    Map<String, dynamic>? locationFilter,
   });
   Future<Product?> getProductByid({required BigInt id});
   Future<List<Product>> getProductsBySubcategory({
     required int subcategoryId,
     required int page,
-    Map<String, dynamic>? locationFilter, // ← أضف
+    Map<String, dynamic>? locationFilter,
   });
-
+  Future<List<Product>> getMerchantProducts({
+    required int merchantId,
+    int page = 1,
+  });
   Future<List<Product>> searchProducts({
     required String term,
     int page,
@@ -107,5 +116,3 @@ abstract class ProductRepository {
   });
   Future<void> clearCache();
 }
-
-// ============================= ASSETS CODE LOGC =================================

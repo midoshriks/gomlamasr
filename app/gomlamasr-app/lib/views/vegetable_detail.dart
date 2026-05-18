@@ -14,6 +14,7 @@ import 'package:gomlamasr/views/common_widgets/custom_appbar.dart';
 import 'package:gomlamasr/views/common_widgets/product_info/ProductImageCarousel.dart';
 import 'package:gomlamasr/views/common_widgets/product_info/product_details_widget.dart';
 import 'package:gomlamasr/views/common_widgets/product_info/product_overview_widget.dart';
+import 'package:gomlamasr/views/merchant_products_screen.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -226,7 +227,6 @@ class _VegetableDetailScreenState extends State<VegetableDetailScreen> {
                         sellerName: product.storehouse == "main"
                             ? 'يباع من ${'app_name'.tr} (${product.shopName ?? ''})'
                             : 'يباع من تاجر ${product.shopName ?? ''}',
-                        // storeName ?? 'اسم المتجر',
                         productDescription: 'وصف المنتج هنا',
                         productRating: 3.6,
                         reviewsCount: 66,
@@ -238,6 +238,16 @@ class _VegetableDetailScreenState extends State<VegetableDetailScreen> {
                             product.storehouse == "main" ? '0.9' : '0.6',
                         numberprogress:
                             product.storehouse == "main" ? '90%' : '60%',
+                        onSellerTap: product.merchantId != null
+                            ? () => Get.to(
+                                  () => const MerchantProductsScreen(),
+                                  arguments: {
+                                    'merchant_id': product.merchantId!,
+                                    'merchant_name':
+                                        product.shopName ?? 'التاجر',
+                                  },
+                                )
+                            : null,
                       ),
 
                       const SizedBox(height: 5),

@@ -8,12 +8,15 @@ import 'package:gomlamasr/models/source/remote/api.dart';
 import 'package:gomlamasr/views/common_widgets/custom_appbar.dart';
 
 class StoreScreen extends StatelessWidget {
-  final StoreViewModel vm = Get.put(
-    StoreViewModel(
-      api: Get.find<ApiImpl>(),
-      localStorage: Get.find<CustomerLocalStorage>(),
-    ),
-  );
+  // final StoreViewModel vm = Get.put(
+  //   StoreViewModel(
+  //     api: Get.find<ApiImpl>(),
+  //     localStorage: Get.find<CustomerLocalStorage>(),
+  //   ),
+  // );
+
+  // ✅ بعد
+  final StoreViewModel vm = Get.find<StoreViewModel>();
 
   @override
   Widget build(BuildContext context) {

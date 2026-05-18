@@ -264,6 +264,7 @@ class ForgotPasswordScreen extends StatelessWidget {
     );
   }
 }
+
 // ForgotPassword By Mail And Whatsapp
 
 // // lib/views/auth/forgot_password.dart

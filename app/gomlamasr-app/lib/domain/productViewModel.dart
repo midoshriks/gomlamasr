@@ -42,12 +42,12 @@ class ProductViewModel extends GetxController {
         locationFilter: locationFilter.isNotEmpty ? locationFilter : null,
       );
 
-      if (productList.isEmpty) {
-        _currentState.value = FailureState('Data is empty');
-      } else {
-        _productList.value = productList;
-        _currentState.value = LoadedState(productList);
-      }
+      // if (productList.isEmpty) {
+      //   _currentState.value = FailureState('Data is empty');
+      // } else {
+      _productList.value = productList;
+      _currentState.value = LoadedState(productList);
+      // }
     } catch (e) {
       print('Error fetching data in viewModel: $e');
       _currentState.value = FailureState('An error occurred');
@@ -205,6 +205,16 @@ class ProductViewModel extends GetxController {
     );
 
     isLoadingMoreSubcategory.value = false;
+  }
+
+  Future<List<Product>> getMerchantProducts({
+    required int merchantId,
+    int page = 1,
+  }) async {
+    return await _productRepository.getMerchantProducts(
+      merchantId: merchantId,
+      page: page,
+    );
   }
 
   static final ScrollController scrollController = ScrollController();

@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 import 'package:gomlamasr/constants/assets.dart';
+import 'package:gomlamasr/domain/location_filterViewModel.dart';
 import 'package:gomlamasr/views/common_widgets/custom_appbar.dart';
 import 'package:gomlamasr/views/common_widgets/loading_indicator.dart';
 import 'package:flutter/material.dart';
@@ -19,6 +20,7 @@ class VegetablesScreen extends StatefulWidget {
 
 class _VegetablesScreenState extends State<VegetablesScreen> {
   final ProductViewModel productViewModel = Get.find<ProductViewModel>();
+  final LocationFilterViewModel filterVM = Get.find<LocationFilterViewModel>();
   final TextEditingController _searchController = TextEditingController();
 
   bool isLoading = true;
@@ -45,6 +47,95 @@ class _VegetablesScreenState extends State<VegetablesScreen> {
   void dispose() {
     _searchController.dispose();
     super.dispose();
+  }
+
+  // ✅ بناء رسالة الفراغ حسب الحالة
+  Widget _buildEmptyState() {
+    // حالة 1: بيسرش ومش لاقي
+    if (productViewModel.isSearching.value) {
+      return Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.search_off, size: 64, color: Colors.grey[400]),
+            const SizedBox(height: 16),
+            Text(
+              'لا توجد نتائج للبحث',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                color: Colors.grey[700],
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'جرّب كلمة بحث مختلفة',
+              style: TextStyle(fontSize: 14, color: Colors.grey[500]),
+            ),
+          ],
+        ),
+      );
+    }
+
+    // حالة 2: في فلتر موقع ومفيش منتجات فيه
+    if (filterVM.hasFilter.value) {
+      return Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.location_off_outlined,
+                size: 64, color: Colors.grey[400]),
+            const SizedBox(height: 16),
+            Text(
+              'لا توجد منتجات في هذه المنطقة',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+                color: Colors.grey[700],
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'جرّب تغيير فلتر الموقع',
+              style: TextStyle(fontSize: 14, color: Colors.grey[500]),
+            ),
+          ],
+        ),
+      );
+    }
+
+    // حالة 3: مفيش منتجات خالص
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Image.asset(Assets.imagesEmptyList, scale: 4),
+          const SizedBox(height: 16),
+          Text(
+            'لا توجد منتجات متاحة',
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+              color: Colors.grey[700],
+            ),
+          ),
+          const SizedBox(height: 8),
+          ElevatedButton(
+            onPressed: () => productViewModel.getAllProductList(1),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Get.theme.primaryColor,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(25),
+              ),
+            ),
+            child: const Text(
+              'إعادة المحاولة',
+              style: TextStyle(color: Colors.white),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -117,10 +208,9 @@ class _VegetablesScreenState extends State<VegetablesScreen> {
                                     ? productViewModel.filteredProductList
                                     : productViewModel.productList;
 
+                            // ✅ الـ 3 حالات
                             if (displayList.isEmpty) {
-                              return const Center(
-                                child: Text("No products found."),
-                              );
+                              return _buildEmptyState();
                             }
 
                             return GridView.builder(
@@ -153,8 +243,6 @@ class _VegetablesScreenState extends State<VegetablesScreen> {
   }
 }
 
-// ============================= ASSETS CODE LOGC =================================
-
 // import 'package:flutter/cupertino.dart';
 // import 'package:flutter/services.dart';
 // import 'package:gomlamasr/constants/assets.dart';
@@ -184,19 +272,24 @@ class _VegetablesScreenState extends State<VegetablesScreen> {
 //   void initState() {
 //     super.initState();
 
-//     // تحميل المنتجات عند فتح الشاشة
-//     productViewModel.getAllProductList(1).then((_) {
-//       // تهيئة قائمة البحث لتكون نفس القائمة الكاملة
-//       productViewModel.filteredProductList
-//           .assignAll(productViewModel.productList);
-//     });
+//     WidgetsBinding.instance.addPostFrameCallback((_) async {
+//       await productViewModel.getAllProductList(1);
+//       productViewModel.filteredProductList.assignAll(
+//         productViewModel.productList,
+//       );
 
-//     // تأخير بسيط لعرض Loading Indicator
-//     Future.delayed(Duration(milliseconds: 340), () {
-//       setState(() {
-//         isLoading = false;
-//       });
+//       if (mounted) {
+//         setState(() {
+//           isLoading = false;
+//         });
+//       }
 //     });
+//   }
+
+//   @override
+//   void dispose() {
+//     _searchController.dispose();
+//     super.dispose();
 //   }
 
 //   @override
@@ -226,30 +319,26 @@ class _VegetablesScreenState extends State<VegetablesScreen> {
 //                   padding: const EdgeInsets.all(16.0),
 //                   child: Column(
 //                     children: [
-//                       // 🔍 مربع البحث
 //                       TextField(
 //                         controller: _searchController,
 //                         onChanged: (query) {
-//                           // Product Search local
-//                           // productViewModel.searchProducts(query);
-//                           // Product Search api
 //                           productViewModel.searchFromApi(term: query);
 //                         },
-//                         decoration: InputDecoration(
+//                         decoration: const InputDecoration(
 //                           hintText: "Search Products...",
 //                           prefixIcon: Icon(Icons.search),
 //                           border: OutlineInputBorder(),
 //                         ),
 //                       ),
 //                       const SizedBox(height: 16),
-
-//                       // 🧱 عرض المنتجات
 //                       Expanded(
 //                         child: Obx(() {
 //                           final state = productViewModel.currentState;
 
 //                           if (state is LoadingState) {
-//                             return Center(child: CircularProgressIndicator());
+//                             return const Center(
+//                               child: CircularProgressIndicator(),
+//                             );
 //                           } else if (state is FailureState) {
 //                             return Center(
 //                               child: Column(
@@ -262,37 +351,19 @@ class _VegetablesScreenState extends State<VegetablesScreen> {
 //                                   ElevatedButton(
 //                                     onPressed: () =>
 //                                         productViewModel.getAllProductList(1),
-//                                     style: TextButton.styleFrom(
-//                                       padding: const EdgeInsets.symmetric(
-//                                           vertical: 16),
-//                                       textStyle: const TextStyle(
-//                                           fontSize: 14,
-//                                           fontWeight: FontWeight.w500),
-//                                       shape: const StadiumBorder(),
-//                                       backgroundColor: Get.theme.primaryColor,
-//                                     ),
-//                                     child: const Text(
-//                                       "Refresh",
-//                                       style: TextStyle(color: Colors.white),
-//                                     ),
+//                                     child: const Text("Refresh"),
 //                                   ),
 //                                 ],
 //                               ),
 //                             );
 //                           } else if (state is LoadedState) {
-//                             // Product Search local
-//                             // final List<Product> displayList =
-//                             //     _searchController.text.isEmpty
-//                             //         ? productViewModel.productList
-//                             //         : productViewModel.filteredProductList;
-//                             // Product Search api
 //                             final List<Product> displayList =
 //                                 productViewModel.isSearching.value
 //                                     ? productViewModel.filteredProductList
 //                                     : productViewModel.productList;
 
 //                             if (displayList.isEmpty) {
-//                               return Center(
+//                               return const Center(
 //                                 child: Text("No products found."),
 //                               );
 //                             }
@@ -313,9 +384,9 @@ class _VegetablesScreenState extends State<VegetablesScreen> {
 //                                 );
 //                               },
 //                             );
-//                           } else {
-//                             return SizedBox.shrink();
 //                           }
+
+//                           return const SizedBox.shrink();
 //                         }),
 //                       ),
 //                     ],

@@ -27,7 +27,7 @@ class LoginViewModel extends GetxController {
       onRequest: (options, handler) {
         options.queryParameters = {
           ...?options.queryParameters,
-          'db': Environment.environment == 'pro' ? 'pro' : 'uat',
+          'db': Environment.environment == 'uat' ? 'pro' : 'uat',
         };
         print('📡 LOGIN Request URL: ${options.uri.toString()}');
         handler.next(options);

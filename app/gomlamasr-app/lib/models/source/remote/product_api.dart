@@ -5,13 +5,13 @@ class ProductApi {
   final Dio _dio;
 
   ProductApi.withDio(this._dio);
+
   Future<List<Product>> loadProductList({
     required String storePath,
     required int page,
     Map<String, dynamic>? locationFilter,
   }) async {
     try {
-      // ✅ لو في فلتر موقع → روح لـ search endpoint
       final hasFilter = locationFilter != null && locationFilter.isNotEmpty;
       final endpoint =
           hasFilter ? '$storePath/products/search' : '$storePath/products';
@@ -23,8 +23,8 @@ class ProductApi {
           'page_size': 20,
           'fields':
               'id,product_name,image_front_url,image_front_small_url,brand,storehouse,shop_name,offer_name,offer_limit,description,price,regularPrice,discount,categories,quantity,manufacturing_places,images,attributes',
-          if (hasFilter) 'term': '', // ← search محتاج term
-          if (hasFilter) ...locationFilter, // ← selected_type + city_id etc
+          if (hasFilter) 'term': '',
+          if (hasFilter) ...locationFilter,
         },
       );
 
@@ -41,6 +41,7 @@ class ProductApi {
       return products;
     } on DioException catch (e) {
       print("خطأ من الـ API: ${e.response?.data ?? e.message}");
+      print("Status code: ${e.response?.statusCode}");
       return [];
     }
   }
@@ -50,9 +51,7 @@ class ProductApi {
     required BigInt id,
   }) async {
     try {
-      final response = await _dio.get(
-        '$storePath/products/$id',
-      );
+      final response = await _dio.get('$storePath/products/$id');
 
       print("loadProductById id => $id");
       print("loadProductById response => ${response.data}");
@@ -63,24 +62,17 @@ class ProductApi {
 
       if (data is Map<String, dynamic>) {
         if (data['data'] is Map<String, dynamic>) {
-          return Product.fromMap(
-            Map<String, dynamic>.from(data['data']),
-          );
+          return Product.fromMap(Map<String, dynamic>.from(data['data']));
         }
-
         if (data['product'] is Map<String, dynamic>) {
-          return Product.fromMap(
-            Map<String, dynamic>.from(data['product']),
-          );
+          return Product.fromMap(Map<String, dynamic>.from(data['product']));
         }
-
         if (data['results'] is List && (data['results'] as List).isNotEmpty) {
           final first = (data['results'] as List).first;
           if (first is Map<String, dynamic>) {
             return Product.fromMap(Map<String, dynamic>.from(first));
           }
         }
-
         if (data.containsKey('id')) {
           return Product.fromMap(Map<String, dynamic>.from(data));
         }
@@ -100,51 +92,6 @@ class ProductApi {
     }
   }
 
-  // Future<List<Product>> ProductsBySubcategory({
-  //   required String storePath,
-  //   required int subcategoryId,
-  //   int page = 1,
-  //   Map<String, dynamic>? locationFilter, // ← أضف
-  // }) async {
-  //   try {
-  //     final hasFilter = locationFilter != null && locationFilter.isNotEmpty;
-  //     final endpoint = hasFilter
-  //         ? '$storePath/products/search'
-  //         : '$storePath/subcategories/$subcategoryId';
-
-  //     final response = await _dio.get(
-  //       endpoint,
-  //       queryParameters: {
-  //         'page': page,
-  //         'page_size': 20,
-  //         if (!hasFilter)
-  //           'fields':
-  //               'id,product_name,image_front_url,image_front_small_url,brand,storehouse,shop_name,offer_name,offer_limit,description,price,regularPrice,discount,categories,quantity,manufacturing_places,images,attributes',
-  //         if (hasFilter) 'term': '',
-  //         if (hasFilter) 'subcategory_id': subcategoryId,
-  //         if (hasFilter) ...locationFilter,
-  //       },
-  //     );
-
-  //     final List rawList = hasFilter
-  //         ? (response.data['products'] as List? ?? [])
-  //         : (response.data['data']?['products'] as List? ?? []);
-
-  //     return rawList
-  //         .map((e) => Product.fromMap(Map<String, dynamic>.from(e)))
-  //         .where((p) =>
-  //             p.imagefronturl != null &&
-  //             p.productname != null &&
-  //             p.id != null &&
-  //             p.productname!.isNotEmpty)
-  //         .toList();
-  //   } on DioException catch (e) {
-  //     print("خطأ: ${e.response?.data ?? e.message}");
-  //     return [];
-  //   }
-  // }
-
-  // ✅ بعد
   Future<List<Product>> ProductsBySubcategory({
     required String storePath,
     required int subcategoryId,
@@ -153,13 +100,13 @@ class ProductApi {
   }) async {
     try {
       final response = await _dio.get(
-        '$storePath/subcategories/$subcategoryId', // ← دايماً نفس الـ endpoint
+        '$storePath/subcategories/$subcategoryId',
         queryParameters: {
           'page': page,
-          'page_size': 20, // ← بدل 50
+          'page_size': 20,
           'fields':
               'id,product_name,image_front_url,image_front_small_url,brand,storehouse,shop_name,offer_name,offer_limit,description,price,regularPrice,discount,categories,quantity,manufacturing_places,images,attributes',
-          ...?locationFilter, // ← لو في فلتر يتبعت مع نفس الـ endpoint
+          ...?locationFilter,
         },
       );
 
@@ -205,6 +152,31 @@ class ProductApi {
       return [];
     }
   }
-}
 
-// ============================= ASSETS CODE LOGC =================================
+  Future<List<Product>> loadMerchantProducts({
+    required String storePath,
+    required int merchantId,
+    int page = 1,
+  }) async {
+    try {
+      final response = await _dio.get(
+        '$storePath/merchant/$merchantId/products',
+        queryParameters: {'page': page},
+      );
+
+      final List rawList = response.data['products'] as List? ?? [];
+
+      return rawList
+          .map((e) => Product.fromMap(Map<String, dynamic>.from(e)))
+          .where((p) =>
+              p.imagefronturl != null &&
+              p.productname != null &&
+              p.id != null &&
+              p.productname!.isNotEmpty)
+          .toList();
+    } on DioException catch (e) {
+      print("loadMerchantProducts error: ${e.response?.data ?? e.message}");
+      return [];
+    }
+  }
+}

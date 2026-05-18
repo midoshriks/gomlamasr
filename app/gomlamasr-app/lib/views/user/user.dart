@@ -93,6 +93,9 @@ class _UserPageState extends State<UserPage> {
           customerJson['token'] = local.token;
           final updated = CustomerDto.fromJson(customerJson);
           await _localStorage.saveCustomer(updated);
+          if (Get.isRegistered<RegistrationViewModel>()) {
+            Get.find<RegistrationViewModel>().profileUpdated.value++;
+          }
           if (mounted) {
             setState(() {
               customer = updated;
@@ -189,7 +192,9 @@ class _UserPageState extends State<UserPage> {
         customerJson['token'] = token;
         final updated = CustomerDto.fromJson(customerJson);
         await _localStorage.saveCustomer(updated);
-
+        if (Get.isRegistered<RegistrationViewModel>()) {
+          Get.find<RegistrationViewModel>().profileUpdated.value++;
+        }
         setState(() {
           customer = updated;
           _fillControllersFromCustomer(updated);

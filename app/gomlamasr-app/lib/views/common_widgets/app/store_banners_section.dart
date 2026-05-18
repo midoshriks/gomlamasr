@@ -142,7 +142,7 @@ class StoreBannersSection extends StatelessWidget {
         //     .map((b) => "https://gomlamasr.com/${b.path}")
         //     .toList();
 
-        final String baseUrl = Environment.environment == 'pro'
+        final String baseUrl = Environment.environment == 'uat'
             ? 'https://gomlamasr.com'
             : 'https://staging.gomlamasr.com';
 
